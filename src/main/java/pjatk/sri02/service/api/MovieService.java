@@ -1,0 +1,18 @@
+package pjatk.sri02.service.api;
+
+import pjatk.sri02.model.MovieDto;
+
+import java.util.List;
+
+public interface MovieService {
+
+    MovieDto getMovie(String id);
+
+    List<MovieDto> getAllMovies();
+
+    void addMovie(MovieDto movieDto);
+
+    void updateMovie(MovieDto movieDto);
+
+    void deleteMovie(String id);
+}
