@@ -10,9 +10,9 @@ public interface MovieService {
 
     List<MovieDto> getAllMovies();
 
-    void addMovie(MovieDto movieDto);
+    String addMovie(MovieDto movieDto);
 
-    void updateMovie(MovieDto movieDto);
+    void updateMovie(MovieDto movieDto, String movieId);
 
     void deleteMovie(String id);
 }

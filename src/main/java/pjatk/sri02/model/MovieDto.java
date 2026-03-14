@@ -1,6 +1,19 @@
 package pjatk.sri02.model;
 
+import lombok.*;
+
 import java.time.LocalDate;
 
-public record MovieDto(String title, LocalDate publishingDate, String description, String director, Double rating) {
+@Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class MovieDto {
+    private String id;
+    private String title;
+    private LocalDate publishingDate;
+    private String description;
+    private String director;
+    private Double rating;
 }

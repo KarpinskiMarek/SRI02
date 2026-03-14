@@ -3,8 +3,7 @@ package pjatk.sri02.common.persistance;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import pjatk.sri02.common.AbstractEntity;
 
 import java.time.LocalDate;
@@ -12,7 +11,10 @@ import java.time.LocalDate;
 @Entity
 @Getter
 @Setter
+@Builder
 @Table(name = "movie")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Movie extends AbstractEntity {
 
     @Column(name = "title")
