@@ -8,6 +8,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import pjatk.sri02.common.exceptionhandling.ResourceNotFoundException;
 import pjatk.sri02.common.persistance.Movie;
 import pjatk.sri02.model.MovieDto;
+import pjatk.sri02.model.MovieWithActorsDto;
 import pjatk.sri02.repository.MovieJpaRepository;
 
 import java.util.List;
@@ -36,7 +37,7 @@ class MovieServiceImplTest {
         when(movieJpaRepository.findById("1")).thenReturn(Optional.of(movie));
 
         //when
-        MovieDto dto = movieServiceImpl.getMovie(id);
+        MovieWithActorsDto dto = movieServiceImpl.getMovie(id);
 
         //then
         assertNotNull(dto);

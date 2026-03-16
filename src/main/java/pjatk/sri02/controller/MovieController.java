@@ -7,10 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pjatk.sri02.model.MovieDto;
+import pjatk.sri02.model.MovieWithActorsDto;
 import pjatk.sri02.service.api.MovieService;
 
 import java.net.URI;
-import java.util.List;
+import java.util.Collection;
 
 @RestController
 @RequestMapping("/movies")
@@ -20,12 +21,12 @@ public class MovieController {
     private final MovieService movieService;
 
     @GetMapping("/{movieId}")
-    public ResponseEntity<MovieDto> getMovie(@PathVariable String movieId) {
+    public ResponseEntity<MovieWithActorsDto> getMovie(@PathVariable String movieId) {
         return new ResponseEntity<>(movieService.getMovie(movieId), HttpStatus.OK);
     }
 
     @GetMapping()
-    public ResponseEntity<List<MovieDto>> getAllMovies() {
+    public ResponseEntity<Collection<MovieDto>> getAllMovies() {
         return new ResponseEntity<>(movieService.getAllMovies(), HttpStatus.OK);
     }
 
@@ -44,7 +45,7 @@ public class MovieController {
 
     @PutMapping("/{movieId}")
     public ResponseEntity<?> updateMovie(@RequestBody MovieDto movieDto,
-                                                @PathVariable String movieId) {
+                                         @PathVariable String movieId) {
         movieService.updateMovie(movieDto, movieId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
