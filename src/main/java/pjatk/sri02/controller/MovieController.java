@@ -50,7 +50,7 @@ public class MovieController {
     }
 
     @DeleteMapping("/{movieId}")
-    public ResponseEntity deleteMovie(@PathVariable String movieId) {
+    public ResponseEntity<?> deleteMovie(@PathVariable String movieId) {
         movieService.deleteMovie(movieId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }

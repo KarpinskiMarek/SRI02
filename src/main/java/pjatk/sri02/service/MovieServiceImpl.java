@@ -1,7 +1,6 @@
 package pjatk.sri02.service;
 
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import pjatk.sri02.common.exceptionhandling.ResourceNotFoundException;
 import pjatk.sri02.common.persistance.Movie;
@@ -17,7 +16,6 @@ import java.util.Optional;
 public class MovieServiceImpl implements MovieService {
 
     private final MovieJpaRepository movieJpaRepository;
-    private final ModelMapper modelMapper;
 
     @Override
     public MovieDto getMovie(String id) {
