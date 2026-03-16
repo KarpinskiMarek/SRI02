@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface MovieService {
 
-    MovieWithActorsDto getMovie(String id);
+    MovieWithActorsDto getMovieById(String id);
 
     List<MovieDto> getAllMovies();
 

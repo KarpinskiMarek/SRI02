@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pjatk.sri02.common.exceptionhandling.ResourceNotFoundException;
 import pjatk.sri02.common.persistance.Movie;
+import pjatk.sri02.mapper.ActorMapper;
 import pjatk.sri02.mapper.MovieMapper;
+import pjatk.sri02.model.ActorDto;
 import pjatk.sri02.model.MovieDto;
 import pjatk.sri02.model.MovieWithActorsDto;
 import pjatk.sri02.repository.MovieJpaRepository;
@@ -18,9 +20,10 @@ public class MovieServiceImpl implements MovieService {
 
     private final MovieJpaRepository movieJpaRepository;
     private final MovieMapper movieMapper;
+    private final ActorMapper actorMapper;
 
     @Override
-    public MovieWithActorsDto getMovie(String id) {
+    public MovieWithActorsDto getMovieById(String id) {
         return movieMapper.mapMovieToDtoWithActors(findMovieWithActors(id));
     }
 
@@ -59,4 +62,6 @@ public class MovieServiceImpl implements MovieService {
         return movieJpaRepository.findMovieWithActors(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie of id: " + id + " has not been found"));
     }
+
+
 }

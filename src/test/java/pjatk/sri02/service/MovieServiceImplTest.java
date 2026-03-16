@@ -37,7 +37,7 @@ class MovieServiceImplTest {
         when(movieJpaRepository.findById("1")).thenReturn(Optional.of(movie));
 
         //when
-        MovieWithActorsDto dto = movieServiceImpl.getMovie(id);
+        MovieWithActorsDto dto = movieServiceImpl.getMovieById(id);
 
         //then
         assertNotNull(dto);
@@ -117,7 +117,7 @@ class MovieServiceImplTest {
         when(movieJpaRepository.findById("1")).thenReturn(Optional.empty());
 
         //then
-        assertThrows(ResourceNotFoundException.class, () -> movieServiceImpl.getMovie("1"));
+        assertThrows(ResourceNotFoundException.class, () -> movieServiceImpl.getMovieById("1"));
         assertThrows(ResourceNotFoundException.class, () -> movieServiceImpl.updateMovie(dto, "1"));
         assertThrows(ResourceNotFoundException.class, () -> movieServiceImpl.deleteMovie("1"));
     }

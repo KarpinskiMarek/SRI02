@@ -22,7 +22,7 @@ public class MovieController {
 
     @GetMapping("/{movieId}")
     public ResponseEntity<MovieWithActorsDto> getMovie(@PathVariable String movieId) {
-        return new ResponseEntity<>(movieService.getMovie(movieId), HttpStatus.OK);
+        return new ResponseEntity<>(movieService.getMovieById(movieId), HttpStatus.OK);
     }
 
     @GetMapping()

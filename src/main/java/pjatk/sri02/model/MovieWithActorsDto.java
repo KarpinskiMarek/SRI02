@@ -2,7 +2,7 @@ package pjatk.sri02.model;
 
 import lombok.*;
 
-import java.util.Set;
+import java.util.List;
 
 @Builder
 @Getter
@@ -12,5 +12,5 @@ import java.util.Set;
 public class MovieWithActorsDto {
     private String id;
     private String title;
-    private Set<ActorDto> actors;
+    private List<ActorDto> actors;
 }

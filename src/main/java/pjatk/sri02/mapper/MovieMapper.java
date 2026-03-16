@@ -1,16 +1,14 @@
 package pjatk.sri02.mapper;
 
 import org.springframework.stereotype.Component;
-import pjatk.sri02.common.persistance.Actor;
 import pjatk.sri02.common.persistance.Movie;
 import pjatk.sri02.common.persistance.MovieActor;
 import pjatk.sri02.model.ActorDto;
 import pjatk.sri02.model.MovieDto;
 import pjatk.sri02.model.MovieWithActorsDto;
 
+import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Component
 public class MovieMapper {
@@ -38,8 +36,9 @@ public class MovieMapper {
     }
 
     public MovieWithActorsDto mapMovieToDtoWithActors(Movie movie) {
-        Set<ActorDto> actorDtos = movie.getMovieActors().stream()
-                .map(this::mapActorToDto).collect(Collectors.toSet());
+        List<ActorDto> actorDtos = movie.getMovieActors().stream()
+                .map(this::mapActorToDto)
+                .toList();
 
         return MovieWithActorsDto.builder()
                 .id(movie.getId())
@@ -48,7 +47,7 @@ public class MovieMapper {
                 .build();
     }
 
-    private ActorDto mapActorToDto(MovieActor movieActor) {
+    public ActorDto mapActorToDto(MovieActor movieActor) {
         return ActorDto.builder()
                 .name(movieActor.getActor().getName())
                 .role(movieActor.getRoleName())
