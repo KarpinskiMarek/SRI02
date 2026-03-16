@@ -47,8 +47,10 @@ class MovieServiceImplTest {
     @Test
     public void shouldReturnAllMovies() {
         //given
-        Movie movie1 = Movie.builder().title("Title1").build();
-        Movie movie2 = Movie.builder().title("Title2").build();
+        Movie movie1 = new Movie();
+        movie1.setTitle("Title1");
+        Movie movie2 = new Movie();
+        movie2.setTitle("Title2");
         when(movieJpaRepository.findAll()).thenReturn(List.of(movie1, movie2));
 
         //when
@@ -64,7 +66,8 @@ class MovieServiceImplTest {
     public void shouldReturnMovieIdWhenCreated() {
         //given
         MovieDto dto = MovieDto.builder().title("Title").build();
-        Movie movieSaved = Movie.builder().title("Title").build();
+        Movie movieSaved = new Movie();
+        movieSaved.setTitle("Title");
         movieSaved.setId("1");
         when(movieJpaRepository.save(any(Movie.class))).thenReturn(movieSaved);
 
