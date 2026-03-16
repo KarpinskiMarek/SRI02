@@ -43,10 +43,10 @@ public class MovieController {
     }
 
     @PutMapping("/{movieId}")
-    public ResponseEntity<MovieDto> updateMovie(@RequestBody MovieDto movieDto,
+    public ResponseEntity<?> updateMovie(@RequestBody MovieDto movieDto,
                                                 @PathVariable String movieId) {
         movieService.updateMovie(movieDto, movieId);
-        return new ResponseEntity(HttpStatus.NO_CONTENT);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
     @DeleteMapping("/{movieId}")

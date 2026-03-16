@@ -1,6 +1,7 @@
 package pjatk.sri02.service;
 
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import pjatk.sri02.common.exceptionhandling.ResourceNotFoundException;
 import pjatk.sri02.common.persistance.Movie;
@@ -9,12 +10,14 @@ import pjatk.sri02.repository.MovieJpaRepository;
 import pjatk.sri02.service.api.MovieService;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
     private final MovieJpaRepository movieJpaRepository;
+    private final ModelMapper modelMapper;
 
     @Override
     public MovieDto getMovie(String id) {
@@ -59,13 +62,14 @@ public class MovieServiceImpl implements MovieService {
     }
 
     private Movie mapDtoToMovie(MovieDto movieDto) {
-        return Movie.builder()
-                .title(movieDto.getTitle())
-                .publishingDate(movieDto.getPublishingDate())
-                .description(movieDto.getDescription())
-                .director(movieDto.getDirector())
-                .rating(movieDto.getRating())
-                .build();
+        Movie movie = new Movie();
+        Optional.ofNullable(movieDto.getId()).ifPresent(movie::setId);
+        Optional.ofNullable(movieDto.getTitle()).ifPresent(movie::setTitle);
+        Optional.ofNullable(movieDto.getPublishingDate()).ifPresent(movie::setPublishingDate);
+        Optional.ofNullable(movieDto.getDescription()).ifPresent(movie::setDescription);
+        Optional.ofNullable(movieDto.getDirector()).ifPresent(movie::setDirector);
+        Optional.ofNullable(movieDto.getRating()).ifPresent(movie::setRating);
+        return movie;
     }
 
     private Movie findMovieById(String id) {
