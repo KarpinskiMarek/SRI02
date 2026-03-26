@@ -1,12 +1,13 @@
 package pjatk.sri02.service.api;
 
 import pjatk.sri02.model.ActorDto;
+import pjatk.sri02.model.ActorWithMoviesDto;
 
 import java.util.List;
 
 public interface ActorService {
 
-    ActorDto getActorById(String actorId);
+    ActorWithMoviesDto getActorWithMoviesById(String actorId);
 
     List<ActorDto> getAllActors();
 

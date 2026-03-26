@@ -49,7 +49,9 @@ public class MovieMapper {
 
     public ActorDto mapActorToDto(MovieActor movieActor) {
         return ActorDto.builder()
-                .name(movieActor.getActor().getName())
+                .firstName(movieActor.getActor().getFirstName())
+                .lastName(movieActor.getActor().getLastName())
+                .birthDate(movieActor.getActor().getBirthDate())
                 .role(movieActor.getRoleName())
                 .build();
     }

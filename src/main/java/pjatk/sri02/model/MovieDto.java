@@ -1,6 +1,7 @@
 package pjatk.sri02.model;
 
 import lombok.*;
+import org.springframework.hateoas.RepresentationModel;
 
 import java.time.LocalDate;
 
@@ -9,7 +10,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class MovieDto {
+public class MovieDto extends RepresentationModel<MovieDto> {
     private String id;
     private String title;
     private LocalDate publishingDate;

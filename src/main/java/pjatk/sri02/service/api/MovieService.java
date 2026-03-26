@@ -1,5 +1,7 @@
 package pjatk.sri02.service.api;
 
+import org.springframework.hateoas.CollectionModel;
+import pjatk.sri02.model.ActorDto;
 import pjatk.sri02.model.MovieDto;
 import pjatk.sri02.model.MovieWithActorsDto;
 
@@ -7,13 +9,15 @@ import java.util.List;
 
 public interface MovieService {
 
-    MovieWithActorsDto getMovieById(String id);
+    MovieWithActorsDto getMovieWithActorsById(String id);
 
-    List<MovieDto> getAllMovies();
+    CollectionModel<MovieDto> getAllMovies();
 
     String addMovie(MovieDto movieDto);
 
     void updateMovie(MovieDto movieDto, String movieId);
 
     void deleteMovie(String id);
+
+    List<ActorDto> getActorsByMovieId(String movieId);
 }
