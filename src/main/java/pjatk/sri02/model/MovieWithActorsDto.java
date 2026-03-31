@@ -3,6 +3,7 @@ package pjatk.sri02.model;
 import lombok.*;
 import org.springframework.hateoas.RepresentationModel;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Builder
@@ -13,5 +14,9 @@ import java.util.List;
 public class MovieWithActorsDto extends RepresentationModel<MovieWithActorsDto> {
     private String id;
     private String title;
-    private List<ActorDto> actors;
+    private LocalDate publishingDate;
+    private String description;
+    private String director;
+    private Double rating;
+    private List<ActorWithRoleDto> actors;
 }

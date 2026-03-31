@@ -1,6 +1,8 @@
 package pjatk.sri02.service.api;
 
+import org.springframework.hateoas.CollectionModel;
 import pjatk.sri02.model.ActorDto;
+import pjatk.sri02.model.ActorWithRoleDto;
 import pjatk.sri02.model.ActorWithMoviesDto;
 
 import java.util.List;
@@ -9,11 +11,13 @@ public interface ActorService {
 
     ActorWithMoviesDto getActorWithMoviesById(String actorId);
 
-    List<ActorDto> getAllActors();
+    CollectionModel<ActorDto> getAllActors();
 
-    String addActor(ActorDto actorDto);
+    List<ActorWithRoleDto> getActorsByMovieId(String movieId);
 
-    void updateActor(ActorDto actorDto, String actorId);
+    String addActor(ActorWithRoleDto actorWithRoleDto);
+
+    void updateActor(ActorWithRoleDto actorWithRoleDto, String actorId);
 
     void deleteActor(String actorId);
 }

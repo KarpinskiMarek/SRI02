@@ -1,6 +1,7 @@
 package pjatk.sri02.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,7 +9,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pjatk.sri02.model.ActorDto;
 import pjatk.sri02.model.ActorWithMoviesDto;
+import pjatk.sri02.model.ActorWithRoleDto;
+import pjatk.sri02.model.MovieWithRoleDto;
 import pjatk.sri02.service.api.ActorService;
+import pjatk.sri02.service.api.MovieService;
 
 import java.net.URI;
 import java.util.Collection;
@@ -19,20 +23,26 @@ import java.util.Collection;
 public class ActorController {
 
     private final ActorService actorService;
+    private final MovieService movieService;
 
     @GetMapping("/{actorId}")
     public ResponseEntity<ActorWithMoviesDto> getActorWithMovies(@PathVariable String actorId) {
         return new ResponseEntity<>(actorService.getActorWithMoviesById(actorId), HttpStatus.OK);
     }
 
-    @GetMapping()
-    public ResponseEntity<Collection<ActorDto>> getAllActors() {
+    @GetMapping(produces = {"application/hal+json"})
+    public ResponseEntity<CollectionModel<ActorDto>> getAllActors() {
         return new ResponseEntity<>(actorService.getAllActors(), HttpStatus.OK);
     }
 
+    @GetMapping(path = "/{actorId}/movies", produces = {"application/hal+json"})
+    public ResponseEntity<Collection<MovieWithRoleDto>> getMoviesByActorId(@PathVariable String actorId) {
+        return ResponseEntity.status(HttpStatus.OK).body(movieService.getMoviesByActorId(actorId));
+    }
+
     @PostMapping
-    public ResponseEntity<ActorDto> createActor(@RequestBody ActorDto actorDto) {
-        String id = actorService.addActor(actorDto);
+    public ResponseEntity<ActorWithRoleDto> createActor(@RequestBody ActorWithRoleDto actorWithRoleDto) {
+        String id = actorService.addActor(actorWithRoleDto);
         HttpHeaders headers = new HttpHeaders();
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -45,9 +55,9 @@ public class ActorController {
 
     @PutMapping("/{actorId}")
     public ResponseEntity<?> updateActor(@PathVariable String actorId,
-                                                @RequestBody ActorDto actorDto) {
-        actorService.updateActor(actorDto, actorId);
-        return new ResponseEntity<>(actorDto, HttpStatus.NO_CONTENT);
+                                         @RequestBody ActorWithRoleDto actorWithRoleDto) {
+        actorService.updateActor(actorWithRoleDto, actorId);
+        return new ResponseEntity<>(actorWithRoleDto, HttpStatus.NO_CONTENT);
     }
 
     @DeleteMapping("/{actorId}")

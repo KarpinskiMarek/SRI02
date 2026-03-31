@@ -21,12 +21,12 @@ public class DataInitializer implements ApplicationRunner {
     private final ActorJpaRepository actorJpaRepository;
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
+    public void run(ApplicationArguments args) {
         Movie departed = Movie.builder()
                 .title("The Departed")
                 .description("The Massachusetts State Police wage war on organized crime, placing intense pressure on both men as they live double lives")
                 .director("Martin Scorsese")
-                .publishingDate(LocalDate.of(2006,10,6))
+                .publishingDate(LocalDate.of(2006, 10, 6))
                 .rating(8.5)
                 .build();
 
@@ -58,10 +58,22 @@ public class DataInitializer implements ApplicationRunner {
                 .birthDate(LocalDate.of(1970, 10, 8))
                 .build();
 
-        MovieActor ma1 = new MovieActor("Billy Costigan", departed, dicaprio);
-        MovieActor ma2 = new MovieActor("Colin Sullivan", departed, damon);
-        MovieActor ma3 = new MovieActor("Cobb", inception, dicaprio);
-        MovieActor ma4 = new MovieActor("Jason Bourne", bourne, damon);
+        actorJpaRepository.saveAll(List.of(dicaprio, damon));
+
+        MovieActor departedDicaprio = new MovieActor("Billy Costigan", departed, dicaprio);
+        MovieActor departedDamon = new MovieActor("Colin Sullivan", departed, damon);
+        MovieActor inceptionDicaprio = new MovieActor("Cobb", inception, dicaprio);
+        MovieActor bourneDamon = new MovieActor("Jason Bourne", bourne, damon);
+
+        departed.getMovieActors().add(departedDicaprio);
+        departed.getMovieActors().add(departedDamon);
+        inception.getMovieActors().add(inceptionDicaprio);
+        bourne.getMovieActors().add(bourneDamon);
+
+        dicaprio.getMovieActors().add(departedDicaprio);
+        dicaprio.getMovieActors().add(inceptionDicaprio);
+        damon.getMovieActors().add(departedDamon);
+        damon.getMovieActors().add(bourneDamon);
 
         movieJpaRepository.saveAll(List.of(departed, inception, bourne));
     }

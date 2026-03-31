@@ -26,6 +26,4 @@ public class ActorDto extends RepresentationModel<ActorDto> {
     @NotNull(message = "birth date should not be empty")
     @Past(message = "birth date can not be from the future")
     private LocalDate birthDate;
-
-    private String role;
 }
