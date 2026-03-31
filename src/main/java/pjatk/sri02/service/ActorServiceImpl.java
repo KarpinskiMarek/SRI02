@@ -21,6 +21,7 @@ import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+import static pjatk.sri02.common.exceptionhandling.ErrorConstants.ACTOR_NOT_FOUND_MESSAGE;
 
 @Service
 @RequiredArgsConstructor
@@ -29,8 +30,6 @@ public class ActorServiceImpl implements ActorService {
     private final ActorJpaRepository actorJpaRepository;
     private final ActorMapper actorMapper;
     private final MovieActorJpaRepository movieActorJpaRepository;
-
-    private static final String ACTOR_NOT_FOUND_MESSAGE = "Actor of id: %s has not been found";
 
     @Override
     public ActorWithMoviesDto getActorWithMoviesById(String actorId) {
@@ -73,7 +72,7 @@ public class ActorServiceImpl implements ActorService {
 
     @Override
     public void updateActor(ActorWithRoleDto actorWithRoleDto, String actorId) {
-        Actor actor = findActorById(actorId);
+        Actor actor = actorJpaRepository.findByIdOrThrow(actorId);
         actorWithRoleDto.setId(actor.getId());
         Actor actorToUpdate = actorMapper.mapDtoToActor(actorWithRoleDto);
         actorJpaRepository.save(actorToUpdate);
@@ -81,7 +80,7 @@ public class ActorServiceImpl implements ActorService {
 
     @Override
     public void deleteActor(String actorId) {
-        Actor actor = findActorById(actorId);
+        Actor actor = actorJpaRepository.findByIdOrThrow(actorId);
         actorJpaRepository.delete(actor);
     }
 
@@ -99,11 +98,6 @@ public class ActorServiceImpl implements ActorService {
 
     private Link getLinkForMovies(String movieId) {
         return linkTo(methodOn(MovieController.class).getMovieWithActors(movieId)).withSelfRel();
-    }
-
-    private Actor findActorById(String id) {
-        return actorJpaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(String.format(ACTOR_NOT_FOUND_MESSAGE, id)));
     }
 
     private Actor findActorWithMoviesById(String id) {

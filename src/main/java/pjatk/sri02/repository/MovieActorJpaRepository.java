@@ -24,4 +24,6 @@ public interface MovieActorJpaRepository extends JpaRepository<MovieActor, Strin
             where ma.actor.id = :actorId
             """)
     List<MovieActor> findAllByActorId(@Param("actorId") String actorId);
+
+    long deleteByMovieIdAndActorId(String movieId, String actorId);
 }

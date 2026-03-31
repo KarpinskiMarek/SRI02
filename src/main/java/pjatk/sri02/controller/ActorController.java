@@ -1,5 +1,6 @@
 package pjatk.sri02.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpHeaders;
@@ -41,7 +42,7 @@ public class ActorController {
     }
 
     @PostMapping
-    public ResponseEntity<ActorWithRoleDto> createActor(@RequestBody ActorWithRoleDto actorWithRoleDto) {
+    public ResponseEntity<ActorWithRoleDto> createActor(@Valid @RequestBody ActorWithRoleDto actorWithRoleDto) {
         String id = actorService.addActor(actorWithRoleDto);
         HttpHeaders headers = new HttpHeaders();
         URI location = ServletUriComponentsBuilder
@@ -55,7 +56,7 @@ public class ActorController {
 
     @PutMapping("/{actorId}")
     public ResponseEntity<?> updateActor(@PathVariable String actorId,
-                                         @RequestBody ActorWithRoleDto actorWithRoleDto) {
+                                         @Valid @RequestBody ActorWithRoleDto actorWithRoleDto) {
         actorService.updateActor(actorWithRoleDto, actorId);
         return new ResponseEntity<>(actorWithRoleDto, HttpStatus.NO_CONTENT);
     }

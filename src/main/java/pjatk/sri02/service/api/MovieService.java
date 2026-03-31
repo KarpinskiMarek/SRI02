@@ -21,4 +21,7 @@ public interface MovieService {
 
     void deleteMovie(String id);
 
+    void addActorToMovie(String movieId, String actorId, String roleName);
+
+    void deleteActorFromMovie(String movieId, String actorId);
 }

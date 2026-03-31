@@ -1,5 +1,6 @@
 package pjatk.sri02.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpHeaders;
@@ -40,7 +41,7 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieDto> addMovie(@RequestBody MovieDto movieDto) {
+    public ResponseEntity<MovieDto> addMovie(@Valid  @RequestBody MovieDto movieDto) {
         String id = movieService.addMovie(movieDto);
         HttpHeaders headers = new HttpHeaders();
         URI location = ServletUriComponentsBuilder
@@ -52,13 +53,22 @@ public class MovieController {
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
     }
 
-    @PostMapping("/{movieId}/movies/{actorId}")
+    @PutMapping("/{movieId}/actors/{actorId}")
+    public ResponseEntity<String> addActorToMovie(@PathVariable String movieId, @PathVariable String actorId,
+            @RequestParam(required = false, defaultValue = "Unknown Role") String roleName) {
+        movieService.addActorToMovie(movieId, actorId, roleName);
+        return ResponseEntity.ok("Actor with id: " + actorId + " has been added to movie with id: " + movieId);
+    }
 
-    @DeleteMapping("/{movieId}/movies/{actorId}")
+    @DeleteMapping("/{movieId}/actors/{actorId}")
+    public ResponseEntity<String> deleteActorFromMovie(@PathVariable String movieId, @PathVariable String actorId) {
+        movieService.deleteActorFromMovie(movieId, actorId);
+        return ResponseEntity.ok("Association between actor " + actorId + " and movie " + movieId + " has been removed");
+    }
 
 
     @PutMapping("/{movieId}")
-    public ResponseEntity<?> updateMovie(@RequestBody MovieDto movieDto,
+    public ResponseEntity<?> updateMovie(@Valid @RequestBody MovieDto movieDto,
                                          @PathVariable String movieId) {
         movieService.updateMovie(movieDto, movieId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

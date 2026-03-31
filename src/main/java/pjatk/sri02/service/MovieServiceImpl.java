@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.Link;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import pjatk.sri02.common.exceptionhandling.ResourceNotFoundException;
+import pjatk.sri02.common.persistance.Actor;
 import pjatk.sri02.common.persistance.Movie;
 import pjatk.sri02.common.persistance.MovieActor;
 import pjatk.sri02.controller.ActorController;
@@ -13,6 +15,7 @@ import pjatk.sri02.mapper.MovieMapper;
 import pjatk.sri02.model.MovieDto;
 import pjatk.sri02.model.MovieWithActorsDto;
 import pjatk.sri02.model.MovieWithRoleDto;
+import pjatk.sri02.repository.ActorJpaRepository;
 import pjatk.sri02.repository.MovieActorJpaRepository;
 import pjatk.sri02.repository.MovieJpaRepository;
 import pjatk.sri02.service.api.MovieService;
@@ -22,16 +25,17 @@ import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+import static pjatk.sri02.common.exceptionhandling.ErrorConstants.ACTOR_NOT_ASSIGNED_TO_MOVIE;
+import static pjatk.sri02.common.exceptionhandling.ErrorConstants.MOVIE_NOT_FOUND_MESSAGE;
 
 @Service
 @RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
     private final MovieJpaRepository movieJpaRepository;
+    private final ActorJpaRepository actorJpaRepository;
     private final MovieActorJpaRepository movieActorJpaRepository;
     private final MovieMapper movieMapper;
-
-    private static final String MOVIE_NOT_FOUND_MESSAGE = "Movie of id: %s has not been found";
 
     @Override
     public MovieWithActorsDto getMovieWithActorsById(String movieId) {
@@ -74,16 +78,40 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public void updateMovie(MovieDto movieDto, String movieId) {
-        Movie movie = findMovieById(movieId);
+        Movie movie = movieJpaRepository.findByIdOrThrow(movieId);
         movieDto.setId(movie.getId());
         Movie movieToUpdate = movieMapper.mapToMovie(movieDto);
         movieJpaRepository.save(movieToUpdate);
     }
 
     @Override
-    public void deleteMovie(String id) {
-        Movie movie = findMovieById(id);
+    public void deleteMovie(String movieId) {
+        Movie movie = movieJpaRepository.findByIdOrThrow(movieId);
         movieJpaRepository.delete(movie);
+    }
+
+    @Override
+    @Transactional
+    public void addActorToMovie(String movieId, String actorId, String roleName) {
+        Movie movie = movieJpaRepository.findByIdOrThrow(movieId);
+        Actor actor = actorJpaRepository.findByIdOrThrow(actorId);
+
+        MovieActor movieActor = new MovieActor(roleName, movie, actor);
+        movie.getMovieActors().add(movieActor);
+    }
+
+    @Override
+    public void deleteActorFromMovie(String movieId, String actorId) {
+        movieJpaRepository.findByIdOrThrow(movieId);
+        actorJpaRepository.findByIdOrThrow(actorId);
+
+        long deletedCount = movieActorJpaRepository.deleteByMovieIdAndActorId(movieId, actorId);
+
+        if (deletedCount == 0) {
+            throw new ResourceNotFoundException(
+                    String.format(ACTOR_NOT_ASSIGNED_TO_MOVIE, actorId, movieId)
+            );
+        }
     }
 
     private Link getSelfLinkForMovie(String movieId) {
@@ -100,11 +128,6 @@ public class MovieServiceImpl implements MovieService {
 
     private Link getLinkForActor(String actorId) {
         return linkTo(methodOn(ActorController.class).getActorWithMovies(actorId)).withSelfRel();
-    }
-
-    private Movie findMovieById(String id) {
-        return movieJpaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(String.format(MOVIE_NOT_FOUND_MESSAGE, id)));
     }
 
     private Movie findMovieWithActorsById(String id) {
