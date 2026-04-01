@@ -35,12 +35,12 @@ public class ActorMapper {
                 .build();
     }
 
-    public Actor mapDtoToActor(ActorWithRoleDto actorWithRoleDto) {
+    public Actor mapDtoToActor(ActorDto actorDto) {
         Actor actor = new Actor();
-        Optional.ofNullable(actorWithRoleDto.getId()).ifPresent(actor::setId);
-        Optional.ofNullable(actorWithRoleDto.getFirstName()).ifPresent(actor::setFirstName);
-        Optional.ofNullable(actorWithRoleDto.getLastName()).ifPresent(actor::setLastName);
-        Optional.ofNullable(actorWithRoleDto.getBirthDate()).ifPresent(actor::setBirthDate);
+        Optional.ofNullable(actorDto.getId()).ifPresent(actor::setId);
+        Optional.ofNullable(actorDto.getFirstName()).ifPresent(actor::setFirstName);
+        Optional.ofNullable(actorDto.getLastName()).ifPresent(actor::setLastName);
+        Optional.ofNullable(actorDto.getBirthDate()).ifPresent(actor::setBirthDate);
         return actor;
     }
 

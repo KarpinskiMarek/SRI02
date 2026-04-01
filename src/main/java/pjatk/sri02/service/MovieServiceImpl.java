@@ -25,7 +25,7 @@ import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
-import static pjatk.sri02.common.exceptionhandling.ErrorConstants.ACTOR_NOT_ASSIGNED_TO_MOVIE;
+import static pjatk.sri02.common.exceptionhandling.ErrorConstants.ACTOR_NOT_ASSIGNED_TO_MOVIE_MESSAGE;
 import static pjatk.sri02.common.exceptionhandling.ErrorConstants.MOVIE_NOT_FOUND_MESSAGE;
 
 @Service
@@ -109,7 +109,7 @@ public class MovieServiceImpl implements MovieService {
 
         if (deletedCount == 0) {
             throw new ResourceNotFoundException(
-                    String.format(ACTOR_NOT_ASSIGNED_TO_MOVIE, actorId, movieId)
+                    String.format(ACTOR_NOT_ASSIGNED_TO_MOVIE_MESSAGE, actorId, movieId)
             );
         }
     }

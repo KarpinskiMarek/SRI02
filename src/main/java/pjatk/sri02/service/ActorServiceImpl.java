@@ -65,16 +65,16 @@ public class ActorServiceImpl implements ActorService {
     }
 
     @Override
-    public String addActor(ActorWithRoleDto actorWithRoleDto) {
-        Actor actor = actorJpaRepository.save(actorMapper.mapDtoToActor(actorWithRoleDto));
+    public String addActor(ActorDto actorDto) {
+        Actor actor = actorJpaRepository.save(actorMapper.mapDtoToActor(actorDto));
         return actor.getId();
     }
 
     @Override
-    public void updateActor(ActorWithRoleDto actorWithRoleDto, String actorId) {
+    public void updateActor(ActorDto actorDto, String actorId) {
         Actor actor = actorJpaRepository.findByIdOrThrow(actorId);
-        actorWithRoleDto.setId(actor.getId());
-        Actor actorToUpdate = actorMapper.mapDtoToActor(actorWithRoleDto);
+        actorDto.setId(actor.getId());
+        Actor actorToUpdate = actorMapper.mapDtoToActor(actorDto);
         actorJpaRepository.save(actorToUpdate);
     }
 

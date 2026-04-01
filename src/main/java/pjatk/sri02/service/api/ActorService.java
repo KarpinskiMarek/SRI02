@@ -15,9 +15,9 @@ public interface ActorService {
 
     List<ActorWithRoleDto> getActorsByMovieId(String movieId);
 
-    String addActor(ActorWithRoleDto actorWithRoleDto);
+    String addActor(ActorDto actorDto);
 
-    void updateActor(ActorWithRoleDto actorWithRoleDto, String actorId);
+    void updateActor(ActorDto actorDto, String actorId);
 
     void deleteActor(String actorId);
 }

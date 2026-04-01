@@ -42,8 +42,8 @@ public class ActorController {
     }
 
     @PostMapping
-    public ResponseEntity<ActorWithRoleDto> createActor(@Valid @RequestBody ActorWithRoleDto actorWithRoleDto) {
-        String id = actorService.addActor(actorWithRoleDto);
+    public ResponseEntity<ActorDto> createActor(@Valid @RequestBody ActorDto actorDto) {
+        String id = actorService.addActor(actorDto);
         HttpHeaders headers = new HttpHeaders();
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -56,9 +56,9 @@ public class ActorController {
 
     @PutMapping("/{actorId}")
     public ResponseEntity<?> updateActor(@PathVariable String actorId,
-                                         @Valid @RequestBody ActorWithRoleDto actorWithRoleDto) {
-        actorService.updateActor(actorWithRoleDto, actorId);
-        return new ResponseEntity<>(actorWithRoleDto, HttpStatus.NO_CONTENT);
+                                         @Valid @RequestBody ActorDto actorDto) {
+        actorService.updateActor(actorDto, actorId);
+        return new ResponseEntity<>(actorDto, HttpStatus.NO_CONTENT);
     }
 
     @DeleteMapping("/{actorId}")
@@ -66,5 +66,4 @@ public class ActorController {
         actorService.deleteActor(actorId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
-
 }

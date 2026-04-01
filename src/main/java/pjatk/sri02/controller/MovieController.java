@@ -1,11 +1,13 @@
 package pjatk.sri02.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pjatk.sri02.model.ActorWithRoleDto;
@@ -17,6 +19,7 @@ import pjatk.sri02.service.api.MovieService;
 import java.net.URI;
 import java.util.Collection;
 
+@Validated
 @RestController
 @RequestMapping("/movies")
 @RequiredArgsConstructor
@@ -55,7 +58,7 @@ public class MovieController {
 
     @PutMapping("/{movieId}/actors/{actorId}")
     public ResponseEntity<String> addActorToMovie(@PathVariable String movieId, @PathVariable String actorId,
-            @RequestParam(required = false, defaultValue = "Unknown Role") String roleName) {
+            @RequestParam @NotBlank(message = "Role name cannot be empty") String roleName) {
         movieService.addActorToMovie(movieId, actorId, roleName);
         return ResponseEntity.ok("Actor with id: " + actorId + " has been added to movie with id: " + movieId);
     }
